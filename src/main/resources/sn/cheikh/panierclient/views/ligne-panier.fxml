@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="12"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.cheikh.panierclient.Controller.LignePanierController"
+      styleClass="view-container">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label fx:id="lblPanier" text="Panier" styleClass="view-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="form-box">
+        <Label text="Produit :"/>
+        <ComboBox fx:id="cbProduit"
+                  promptText="Choisir un produit..."
+                  HBox.hgrow="ALWAYS"
+                  minWidth="200"/>
+        <Label text="Qté :"/>
+        <TextField fx:id="tfQuantite"
+                   promptText="1"
+                   minWidth="60"/>
+        <Button text="Ajouter"
+                onAction="#ajouterLigne"
+                styleClass="btn-primary"/>
+        <Button text="Modifier"
+                onAction="#modifierLigne"
+                styleClass="btn-secondary"/>
+        <Button text="Supprimer"
+                onAction="#supprimerLigne"
+                styleClass="btn-danger"/>
+    </HBox>
+
+    <TableView fx:id="tableView" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colId"        text="ID"                prefWidth="55"/>
+            <TableColumn fx:id="colProduit"   text="Produit"           prefWidth="280"/>
+            <TableColumn fx:id="colQuantite"  text="Qté"               prefWidth="70"/>
+            <TableColumn fx:id="colSousTotal" text="Sous-total (FCFA)" prefWidth="160"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+
+    <HBox spacing="20" alignment="CENTER_RIGHT" styleClass="footer-bar">
+        <Label fx:id="lblTotal" text="Total : 0 FCFA" styleClass="total-label"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Generer le Ticket"
+                onAction="#genererTicket"
+                styleClass="btn-ticket"/>
+    </HBox>
+
+    <Label fx:id="lblMessage" text="" wrapText="true"/>
+
+    <TextArea fx:id="taTicket"
+              editable="false"
+              prefRowCount="12"
+              style="-fx-font-family: 'Courier New', monospace; -fx-font-size: 12px;"/>
+
+</VBox>

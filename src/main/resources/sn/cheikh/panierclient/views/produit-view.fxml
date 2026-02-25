@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="12"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.cheikh.panierclient.Controller.ProduitController">
+
+    <padding>
+        <Insets top="20" left="20" right="20" bottom="20"/>
+    </padding>
+
+    <Label text="Gestion des Produits"
+           style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+
+    <HBox spacing="10">
+        <TextField fx:id="tfLibelle" promptText="Libellé"/>
+        <TextField fx:id="tfQuantite" promptText="Quantité"/>
+        <TextField fx:id="tfPrix" promptText="Prix"/>
+        <DatePicker fx:id="dpDatePeremption"/>
+        <Button text="Ajouter" onAction="#sauvegarder"/>
+        <Button text="Nouveau" onAction="#nouveau"/>
+        <Button text="Supprimer" onAction="#supprimer"/>
+    </HBox>
+
+    <!-- ===== RECHERCHE ===== -->
+    <HBox spacing="10">
+        <TextField fx:id="tfRecherche" promptText="Rechercher..."/>
+        <Button text="Rechercher" onAction="#rechercher"/>
+    </HBox>
+
+    <!-- ===== TABLE ===== -->
+    <TableView fx:id="tableView" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID"/>
+            <TableColumn fx:id="colLibelle" text="Libellé"/>
+            <TableColumn fx:id="colQuantite" text="Quantité"/>
+            <TableColumn fx:id="colPrix" text="Prix"/>
+            <TableColumn fx:id="colDate" text="Date Péremption"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="lblMessage"/>
+
+</VBox>
